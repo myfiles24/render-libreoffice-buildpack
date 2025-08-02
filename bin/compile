@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -e
+
+BUILD_DIR=$1
+CACHE_DIR=$2
+
+echo "-----> Updating apt repositories"
+apt-get update
+
+echo "-----> Installing LibreOffice and dependencies"
+apt-get install -y --no-install-recommends \
+    libreoffice \
+    libreoffice-l10n-en-gb \
+    fonts-noto-cjk \
+    fonts-wqy-microhei \
+    fonts-wqy-zenhei \
+    wget \
+    unzip
+
+echo "-----> LibreOffice installation complete"
+libreoffice --version
