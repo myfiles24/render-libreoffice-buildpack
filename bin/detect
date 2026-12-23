@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-set -e
-
-if [[ -f "app.py" ]]; then
-  exit 0
-else
-  exit 1
-fi
+set -eu
+[[ -f "${1:-.}/app.py" ]] || exit 1
+echo "LibreOffice for Python"

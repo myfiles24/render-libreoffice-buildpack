@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-set -e
-
-BUILD_DIR=$1
-CACHE_DIR=$2
+set -eu
+export DEBIAN_FRONTEND=noninteractive
 
 echo "-----> Updating apt repositories"
 apt-get update
